@@ -8,7 +8,12 @@
 
 <AnchorPane xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml"
+<<<<<<< HEAD
             fx:controller="$CONTROLLER_NAME$"
             prefHeight="400.0" prefWidth="600.0" >
+=======
+            fx:controller="com.build.ecom.Controllers.Client.Bidder.BrowseProductsController"
+            prefHeight="400.0" prefWidth="600.0">
+>>>>>>> 6d595bd (update)
 
 </AnchorPane>
