@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import java.lang.String?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml"
+            stylesheets="@/Styles/seller.css">
+<top>
+        <HBox styleClass="header" alignment="CENTER_LEFT" spacing="15">
+            <Label text="Seller Dashboard" styleClass="header-title"/>
+        </HBox>
+    </top>
+
+    <!-- Sidebar -->
+    <left>
+        <VBox styleClass="sidebar" spacing="15">
+            <Button text="Dashboard">
+                <styleClass>
+                    <String fx:value="button"/>
+                    <String fx:value="active"/>
+                </styleClass>
+            </Button>
+            <Button text="Create Auction" styleClass="button"/>
+            <Button text="Auctions" styleClass="button"/>
+            <Button text="Orders" styleClass="button"/>
+        </VBox>
+    </left>
+
+    <!-- Content -->
+    <center>
+        <VBox styleClass="content" spacing="20" alignment="TOP_LEFT">
+
+            <!-- Welcome -->
+            <VBox styleClass="card">
+                <Label text="Welcome Seller!" styleClass="card-title"/>
+            </VBox>
+
+            <!-- Stats -->
+            <HBox spacing="20">
+                <VBox styleClass="card stat-card">
+                    <Label text="Total Auctions"/>
+                    <Label text="12" styleClass="stat-number"/>
+                </VBox>
+
+                <VBox styleClass="card stat-card">
+                    <Label text="Total Orders"/>
+                    <Label text="5" styleClass="stat-number"/>
+                </VBox>
+            </HBox>
+
+        </VBox>
+    </center>
+
+</BorderPane>

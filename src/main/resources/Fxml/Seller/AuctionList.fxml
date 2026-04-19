@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import java.lang.String?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.build.ecom.Controllers.seller.AuctionListController"
+            stylesheets="@/Styles/seller.css">
+    <top>
+        <HBox styleClass="header" alignment="CENTER_LEFT" spacing="15">
+            <Label text="My Auctions" styleClass="header-title"/>
+        </HBox>
+    </top>
+
+    <!-- Sidebar -->
+    <left>
+        <VBox styleClass="sidebar" spacing="15">
+            <Button text="Dashboard" styleClass="button"/>
+            <Button text="Create Auction" styleClass="button"/>
+
+            <Button text="Auctions">
+                <styleClass>
+                    <String fx:value="button"/>
+                    <String fx:value="active"/>
+                </styleClass>
+            </Button>
+
+            <Button text="Orders" styleClass="button"/>
+        </VBox>
+    </left>
+
+    <!-- Content -->
+    <center>
+        <VBox styleClass="content" spacing="20" padding="20">
+
+            <Label text="Auction List" styleClass="card-title"/>
+
+            <VBox styleClass="card">
+                <TableView fx:id="auctionTable" prefHeight="400">
+
+                    <columns>
+                        <TableColumn fx:id="colId" text="ID" prefWidth="80"/>
+                        <TableColumn fx:id="colName" text="Product Name" prefWidth="150"/>
+                        <TableColumn fx:id="colStartPrice" text="Start Price" prefWidth="120"/>
+                        <TableColumn fx:id="colCurrentPrice" text="Current Price" prefWidth="120"/>
+                        <TableColumn fx:id="colStatus" text="Status" prefWidth="120"/>
+                    </columns>
+
+                </TableView>
+            </VBox>
+
+            <HBox spacing="10" alignment="CENTER_RIGHT">
+                <Button text="Edit"
+                        styleClass="button"
+                        onAction="#handleEdit"/>
+
+                <Button text="Delete"
+                        styleClass="button"
+                        onAction="#handleDelete"/>
+
+                <Button text="Refresh"
+                        styleClass="button"
+                        onAction="#handleRefresh"/>
+            </HBox>
+
+        </VBox>
+    </center>
+
+</BorderPane>
