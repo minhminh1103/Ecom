@@ -1,6 +1,6 @@
 package com.build.ecom.Controllers.Client;
 
-import com.build.ecom.App;
+import com.build.ecom.Views.ViewFactory;
 import com.build.ecom.Services.SessionService;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -60,7 +60,7 @@ public class ClientController implements Initializable {
     @FXML
     public void handleLogout() {
         SessionService.logout();
-        try { App.showLogin(); } catch (Exception e) { e.printStackTrace(); }
+        try { ViewFactory.getInstance().showLogin(); } catch (Exception e) { e.printStackTrace(); }
     }
 
     // ---- Helper ----

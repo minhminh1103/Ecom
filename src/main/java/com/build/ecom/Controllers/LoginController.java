@@ -1,6 +1,6 @@
 package com.build.ecom.Controllers;
 
-import com.build.ecom.App;
+import com.build.ecom.Views.ViewFactory;
 import com.build.ecom.Models.User;
 import com.build.ecom.Services.SessionService;
 import com.build.ecom.Services.UserService;
@@ -86,9 +86,9 @@ public class LoginController implements Initializable {
 
             // Route based on role
             switch (user.getRole()) {
-                case "ADMIN"  -> App.showAdmin();
+                case "ADMIN"  -> ViewFactory.getInstance().showAdmin();
                 case "SELLER",
-                     "BIDDER" -> App.showClient();
+                     "BIDDER" -> ViewFactory.getInstance().showClient();
                 default       -> loginError.setText("❌ Vai trò không hợp lệ.");
             }
 
