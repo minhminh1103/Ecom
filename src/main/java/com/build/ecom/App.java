@@ -16,9 +16,9 @@ public class App extends Application {
 
     @Override
     public void start(Stage primaryStage) throws Exception {
+        DatabaseService.initializeDatabase();
         ViewFactory viewFactory = ViewFactory.getInstance();
         viewFactory.setPrimaryStage(primaryStage);
-        DatabaseService.initializeDatabase();
         viewFactory.showLogin();
     }
 
