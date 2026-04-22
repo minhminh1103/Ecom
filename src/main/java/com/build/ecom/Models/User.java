@@ -13,15 +13,6 @@ public abstract class User extends Entity {
 
     protected User() {}
 
-    /**
-     * Constructor đầy đủ — thường được gọi từ subclass.
-     *
-     * @param id       PK từ DB
-     * @param name     Tên hiển thị
-     * @param email    Email (unique)
-     * @param role     Vai trò (enum {@link Role})
-     * @param status   Trạng thái tài khoản (enum {@link Status})
-     */
     protected User(int id, String name, String email, Role role, Status status) {
         setId(id);
         this.name   = name;
