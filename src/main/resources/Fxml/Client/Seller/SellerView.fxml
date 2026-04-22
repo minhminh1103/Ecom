@@ -8,7 +8,7 @@
 <BorderPane xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.build.ecom.Controllers.Client.Seller.SellerController"
-            stylesheets="@../../../Styles/main.css"
+            stylesheets="@../../../Styles/style.css"
             style="-fx-background-color:#FFE2D1;">
 
     <!-- Sidebar -->
