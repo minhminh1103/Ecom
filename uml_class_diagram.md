@@ -1,6 +1,5 @@
 # Sơ đồ lớp UML (UML Class Diagram)
 
-Dưới đây là sơ đồ lớp UML cho phần `Models` của project eCom. Sơ đồ này mô tả các thực thể chính, thuộc tính và mối quan hệ giữa chúng (kế thừa, liên kết).
 
 ```mermaid
 classDiagram
