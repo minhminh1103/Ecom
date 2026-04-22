@@ -1,48 +1,65 @@
 package com.build.ecom.Models;
 
-public class User {
-    private int id;
+public abstract class User extends Entity {
+
     private String name;
     private String email;
     private String passwordHash;
-    private String role; // ADMIN, SELLER, BIDDER
-    private String status; // ACTIVE, BANNED
+    private Role   role;
+    private Status status;
     private String createdAt;
 
-    public User() {}
+    // ── Constructors ──────────────────────────────────────────────────────────
 
-    public User(int id, String name, String email, String role, String status) {
-        this.id = id;
-        this.name = name;
-        this.email = email;
-        this.role = role;
+    protected User() {}
+
+    /**
+     * Constructor đầy đủ — thường được gọi từ subclass.
+     *
+     * @param id       PK từ DB
+     * @param name     Tên hiển thị
+     * @param email    Email (unique)
+     * @param role     Vai trò (enum {@link Role})
+     * @param status   Trạng thái tài khoản (enum {@link Status})
+     */
+    protected User(int id, String name, String email, Role role, Status status) {
+        setId(id);
+        this.name   = name;
+        this.email  = email;
+        this.role   = role;
         this.status = status;
     }
 
-    // Getters & Setters
-    public int getId() { return id; }
-    public void setId(int id) { this.id = id; }
+    // ── Getters & Setters ─────────────────────────────────────────────────────
 
-    public String getName() { return name; }
-    public void setName(String name) { this.name = name; }
+    public String getName()                   { return name; }
+    public void   setName(String name)        { this.name = name; }
 
-    public String getEmail() { return email; }
-    public void setEmail(String email) { this.email = email; }
+    public String getEmail()                  { return email; }
+    public void   setEmail(String email)      { this.email = email; }
 
-    public String getPasswordHash() { return passwordHash; }
-    public void setPasswordHash(String passwordHash) { this.passwordHash = passwordHash; }
+    public String getPasswordHash()               { return passwordHash; }
+    public void   setPasswordHash(String hash)    { this.passwordHash = hash; }
 
-    public String getRole() { return role; }
-    public void setRole(String role) { this.role = role; }
+    public Role   getRole()                   { return role; }
+    public void   setRole(Role role)          { this.role = role; }
 
-    public String getStatus() { return status; }
-    public void setStatus(String status) { this.status = status; }
+    public Status getStatus()                 { return status; }
+    public void   setStatus(Status status)    { this.status = status; }
 
-    public String getCreatedAt() { return createdAt; }
-    public void setCreatedAt(String createdAt) { this.createdAt = createdAt; }
+    public String getCreatedAt()                  { return createdAt; }
+    public void   setCreatedAt(String createdAt)  { this.createdAt = createdAt; }
+
+    // ── Helpers ───────────────────────────────────────────────────────────────
+
+    /** Tiện ích: kiểm tra tài khoản có đang hoạt động không. */
+    public boolean isActive() {
+        return Status.ACTIVE == status;
+    }
 
     @Override
     public String toString() {
-        return name + " (" + email + ")";
+        return name + " (" + email + ") [" + role + "]";
     }
 }
+
