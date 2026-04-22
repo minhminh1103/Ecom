@@ -1,6 +1,6 @@
 package com.build.ecom.Controllers.Client.Seller;
 
-import com.build.ecom.Models.Auction;
+import com.build.ecom.Models.Seller.Auction;
 import com.build.ecom.Services.ProductService;
 import com.build.ecom.Services.SessionService;
 import javafx.beans.property.SimpleStringProperty;

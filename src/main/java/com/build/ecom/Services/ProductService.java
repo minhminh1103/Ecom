@@ -1,7 +1,7 @@
 package com.build.ecom.Services;
 
-import com.build.ecom.Models.Auction;
-import com.build.ecom.Models.Product;
+import com.build.ecom.Models.Seller.Auction;
+import com.build.ecom.Models.Seller.Product;
 
 import java.sql.*;
 import java.time.LocalDateTime;

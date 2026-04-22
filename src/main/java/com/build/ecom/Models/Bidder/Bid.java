@@ -1,9 +1,10 @@
-package com.build.ecom.Models;
+package com.build.ecom.Models.Bidder;
+
+import com.build.ecom.Models.Entity;
 
 import java.time.LocalDateTime;
 
-public class Bid {
-    private int id;
+public class Bid extends Entity {
     private int auctionId;
     private String productName;
     private int bidderId;
@@ -22,8 +23,6 @@ public class Bid {
     }
 
     // Getters & Setters
-    public int getId() { return id; }
-    public void setId(int id) { this.id = id; }
 
     public int getAuctionId() { return auctionId; }
     public void setAuctionId(int auctionId) { this.auctionId = auctionId; }

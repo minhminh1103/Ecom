@@ -86,9 +86,9 @@ public class LoginController implements Initializable {
 
             // Route based on role
             switch (user.getRole()) {
-                case "ADMIN"  -> ViewFactory.getInstance().showAdmin();
-                case "SELLER",
-                     "BIDDER" -> ViewFactory.getInstance().showClient();
+                case ADMIN  -> ViewFactory.getInstance().showAdmin();
+                case SELLER,
+                     BIDDER -> ViewFactory.getInstance().showClient();
                 default       -> loginError.setText("❌ Vai trò không hợp lệ.");
             }
 

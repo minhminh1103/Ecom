@@ -1,4 +1,4 @@
-package com.build.ecom.Models;
+package com.build.ecom.Models.Seller;
 
 public class Product {
     private int id;

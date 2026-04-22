@@ -1,6 +1,6 @@
 package com.build.ecom.Controllers.Client.Bidder;
 
-import com.build.ecom.Models.Bid;
+import com.build.ecom.Models.Bidder.Bid;
 import com.build.ecom.Services.BidService;
 import com.build.ecom.Services.SessionService;
 import javafx.beans.property.SimpleStringProperty;

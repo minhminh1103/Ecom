@@ -1,6 +1,6 @@
 package com.build.ecom.Services;
 
-import com.build.ecom.Models.Bid;
+import com.build.ecom.Models.Bidder.Bid;
 
 import java.sql.*;
 import java.time.LocalDateTime;

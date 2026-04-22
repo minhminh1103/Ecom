@@ -1,7 +1,11 @@
 package com.build.ecom.Services;
 
+import com.build.ecom.Models.Admin;
+import com.build.ecom.Models.Bidder.Bidder;
+import com.build.ecom.Models.Role;
+import com.build.ecom.Models.Seller.Seller;
+import com.build.ecom.Models.Status;
 import com.build.ecom.Models.User;
-
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -52,11 +56,11 @@ public class UserService {
         return users;
     }
 
-    public static boolean updateUserStatus(int userId, String status) throws SQLException {
+    public static boolean updateUserStatus(int userId, Status status) throws SQLException {
         String sql = "UPDATE users SET status=? WHERE id=?";
         try (Connection conn = DatabaseService.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setString(1, status);
+            ps.setString(1, status.name());
             ps.setInt(2, userId);
             return ps.executeUpdate() > 0;
         }
@@ -80,13 +84,21 @@ public class UserService {
     }
 
     private static User mapUser(ResultSet rs) throws SQLException {
-        User u = new User();
+        Role   role   = Role.fromString(rs.getString("role"));
+        Status status = Status.fromString(rs.getString("status"));
+
+        User u = switch (role) {
+            case ADMIN  -> new Admin();
+            case SELLER -> new Seller();
+            default     -> new Bidder();
+        };
+
         u.setId(rs.getInt("id"));
         u.setName(rs.getString("name"));
         u.setEmail(rs.getString("email"));
         u.setPasswordHash(rs.getString("password"));
-        u.setRole(rs.getString("role"));
-        u.setStatus(rs.getString("status"));
+        u.setRole(role);
+        u.setStatus(status);
         u.setCreatedAt(rs.getString("created_at"));
         return u;
     }
