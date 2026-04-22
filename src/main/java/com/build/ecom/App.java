@@ -19,7 +19,6 @@ public class App extends Application {
         ViewFactory viewFactory = ViewFactory.getInstance();
         viewFactory.setPrimaryStage(primaryStage);
         viewFactory.showLogin();
-        viewFactory.showClient();
     }
 
     @Override
